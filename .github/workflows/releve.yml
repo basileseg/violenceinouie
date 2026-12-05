@@ -1,0 +1,48 @@
+name: Relevé des titres
+
+on:
+  schedule:
+    - cron: "17 */3 * * *" # toutes les trois heures
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["site/**", "scripts/**", "data/citations.json", "data/ngram.json"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: releve
+  cancel-in-progress: false
+
+jobs:
+  releve:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.mise-en-ligne.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collecter les nouveaux titres
+        run: python3 scripts/collect.py
+      - name: Enregistrer les nouveaux titres
+        run: |
+          if ! git diff --quiet data/titres.json; then
+            git config user.name "releve-automatique"
+            git config user.email "actions@users.noreply.github.com"
+            git add data/titres.json
+            git commit -m "Relevé du $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
+      - name: Fabriquer le site
+        run: python3 scripts/build.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: mise-en-ligne
+        uses: actions/deploy-pages@v4

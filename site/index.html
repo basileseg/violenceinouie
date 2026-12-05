@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D’une violence inouïe</title>
+<meta name="description" content="Inouï : dont on n’a jamais entendu parler. Le relevé, tenu à jour, des titres de presse qui parlent d’une « violence inouïe ».">
+<meta property="og:title" content="D’une violence inouïe">
+<meta property="og:description" content="Inouï : dont on n’a jamais entendu parler. {{TOTAL}} articles de presse relevés à ce jour.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://violenceinouie.com/">
+<link rel="canonical" href="https://violenceinouie.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4efe4'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='24' font-style='italic' text-anchor='middle' fill='%238f1d14'%3E%C3%AF%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --papier:#f4efe4; --encre:#1c1815; --gris:#6f675d; --filet:#d8cfbf; --rouge:#8f1d14;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--encre);font-family:var(--serif);font-size:18px;line-height:1.5}
+main,header,footer{max-width:760px;margin:0 auto;padding:0 22px}
+a{color:inherit}
+mark{background:none;color:var(--rouge);font-style:italic}
+
+header{padding-top:9vh;padding-bottom:40px}
+.domaine{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin:0 0 44px}
+.vedette{font-size:clamp(52px,13vw,104px);line-height:.95;font-weight:400;font-style:italic;letter-spacing:-.02em;margin:0}
+.vedette span{color:var(--rouge)}
+.gram{margin:14px 0 26px;color:var(--gris);font-size:17px}
+.gram i{font-style:italic}
+.sens{margin:0;padding:0;list-style:none;counter-reset:sens}
+.sens li{counter-increment:sens;position:relative;padding-left:1.7em;font-size:clamp(20px,3.4vw,25px);line-height:1.35;margin-bottom:10px}
+.sens li::before{content:counter(sens) ".";position:absolute;left:0;font-weight:700;font-size:.8em;top:.2em}
+.sens small{font-size:.72em;font-style:italic;color:var(--gris)}
+.attest{margin:26px 0 0 1.7em;padding-left:16px;border-left:2px solid var(--filet);color:var(--gris);font-size:16px}
+.attest q{font-style:italic;color:var(--encre);quotes:"« " " »"}
+
+.constat{border-top:3px double var(--encre);border-bottom:1px solid var(--encre);padding:26px 0;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.constat div{font-family:var(--sans)}
+.constat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(44px,9vw,68px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.constat span{display:block;margin-top:8px;font-size:13px;line-height:1.35;color:var(--gris);max-width:26ch}
+.constat div+div{border-left:1px solid var(--filet);padding-left:20px}
+.constat div+div b{color:var(--rouge)}
+
+h2{font-size:14px;font-family:var(--sans);font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin:64px 0 6px}
+.chapo{margin:0 0 20px;color:var(--gris);font-size:16px}
+
+details{border-top:1px solid var(--encre)}
+details:last-of-type{border-bottom:1px solid var(--encre)}
+summary{display:flex;align-items:baseline;justify-content:space-between;cursor:pointer;padding:12px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .an{font-size:30px;font-style:italic;letter-spacing:-.01em}
+summary .an::after{content:" +";font-style:normal;color:var(--gris);font-size:20px}
+details[open] summary .an::after{content:" −"}
+summary .nb{font-family:var(--sans);font-size:13px;color:var(--gris);font-variant-numeric:tabular-nums}
+h3{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);margin:22px 0 4px}
+details ol{list-style:none;margin:0 0 18px;padding:0}
+details ol li{display:grid;grid-template-columns:5.6em 1fr;column-gap:14px;padding:9px 0;border-top:1px solid var(--filet)}
+details ol time{font-family:var(--sans);font-size:13px;color:var(--gris);padding-top:4px;font-variant-numeric:tabular-nums}
+details ol a{grid-column:2;text-decoration:none;font-size:18px;line-height:1.35}
+details ol a:hover,details ol a:focus-visible{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+details ol a:visited{color:#4a433c}
+.source{grid-column:2;font-family:var(--sans);font-size:12.5px;color:var(--gris);margin-top:2px}
+
+.autrefois{list-style:none;margin:0;padding:0}
+.autrefois li{display:grid;grid-template-columns:5.6em 1fr;column-gap:14px;padding:16px 0;border-top:1px solid var(--filet)}
+.autrefois .an{font-size:24px;font-style:italic;line-height:1.2}
+.autrefois blockquote{margin:0;font-size:19px;line-height:1.4}
+.autrefois a.source{text-underline-offset:2px}
+
+figure{margin:0}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg .aire{fill:var(--rouge);opacity:.12}
+svg .trait{fill:none;stroke:var(--rouge);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+svg .sol,svg .reperes line{stroke:var(--encre);stroke-width:1;vector-effect:non-scaling-stroke}
+svg text{font-family:var(--sans);font-size:12px;fill:var(--gris)}
+figcaption{font-family:var(--sans);font-size:12.5px;color:var(--gris);margin-top:10px}
+
+footer{padding-top:64px;padding-bottom:70px;font-family:var(--sans);font-size:13px;line-height:1.55;color:var(--gris)}
+footer p{margin:0 0 10px;max-width:62ch}
+
+@media (max-width:560px){
+  body{font-size:17px}
+  details ol li,.autrefois li{grid-template-columns:1fr}
+  details ol a,.source{grid-column:1}
+  details ol time{padding-top:0}
+  .attest{margin-left:0}
+}
+@media (prefers-color-scheme:dark){
+  :root{--papier:#171411;--encre:#ece5d8;--gris:#9b9184;--filet:#3a332c;--rouge:#e0695c}
+  details ol a:visited{color:#b9b0a2}
+}
+</style>
+</head>
+<body>
+<header>
+  <p class="domaine">violenceinouie.com</p>
+  <h1 class="vedette">inou<span>ï</span>, inou<span>ï</span>e</h1>
+  <p class="gram">[i.nwi] adjectif. De <i>in-</i> et <i>ouï</i>, participe passé de <i>ouïr</i>, « entendre ».</p>
+  <ol class="sens">
+    <li>Dont on n’a jamais entendu parler ; qui est sans exemple, sans précédent.</li>
+    <li><small>Par extension.</small> Extraordinaire, incroyable.</li>
+  </ol>
+  <p class="attest"><q>Dont on a pas encore entendu parler.</q><br>
+  <a href="https://fr.wikisource.org/wiki/L%E2%80%99Encyclop%C3%A9die/1re_%C3%A9dition/INOUI" rel="noopener" target="_blank">Encyclopédie de Diderot et d’Alembert</a>, tome 8, article « Inoui ».</p>
+</header>
+
+<main>
+  <section class="constat" aria-label="Le relevé en deux chiffres">
+    <div><b>{{TOTAL}}</b><span>articles de presse titrés sur une « violence inouïe » depuis {{PREMIERE_ANNEE}}</span></div>
+    <div><b id="jours">{{JOURS_SANS}}</b><span id="jours-legende">jour sans violence inouïe dans la presse. Dernier titre le <time id="dernier" datetime="{{DERNIER_ISO}}">{{DERNIER_JOUR}}</time></span></div>
+  </section>
+
+  <section>
+    <h2>Jamais entendu, encore une fois</h2>
+    <p class="chapo">Les titres, du plus récent au plus ancien. Chaque lien mène à l’article.</p>
+    {{LISTE}}
+  </section>
+
+  <section>
+    <h2>Inouïe, déjà</h2>
+    <p class="chapo">L’expression servait bien avant les chaînes d’information.</p>
+    <ul class="autrefois">{{AUTREFOIS}}</ul>
+  </section>
+
+  <section>
+    <h2>De plus en plus inouïe</h2>
+    <p class="chapo">Part de « violence inouïe » dans les livres en français, de {{NGRAM_DEBUT}} à {{NGRAM_FIN}}.</p>
+    <figure>
+      {{COURBE}}
+      <figcaption>Source : Google Books Ngram Viewer, corpus français, moyenne lissée. Relevé le 5 décembre 2026.</figcaption>
+    </figure>
+  </section>
+</main>
+
+<footer>
+  <p>Les titres sont relevés automatiquement plusieurs fois par jour dans Google Actualités et Bing Actualités. Un titre est retenu quand il contient « violence inouïe », au singulier ou au pluriel. Les années anciennes sont incomplètes : le relevé ne remonte que ce que le moteur a gardé en mémoire.</p>
+  <p>Les faits rapportés sont souvent graves. Ce site ne s’en moque pas, il s’intéresse au mot qu’on choisit pour les dire.</p>
+  <p>Citations anciennes et définition : Wikisource. Mise à jour du {{MAJ}}.</p>
+</footer>
+
+<script>
+(function(){
+  var t=document.getElementById('dernier'); if(!t) return;
+  var d=new Date(t.getAttribute('datetime')), n=new Date();
+  var j=Math.max(0,Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5));
+  document.getElementById('jours').textContent=j;
+  var l=document.getElementById('jours-legende');
+  l.firstChild.nodeValue=(j>1?'jours':'jour')+' sans violence inouïe dans la presse. Dernier titre le ';
+})();
+</script>
+</body>
+</html>
