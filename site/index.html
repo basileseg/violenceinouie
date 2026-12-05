@@ -16,11 +16,13 @@
   --papier:#f4efe4; --encre:#1c1815; --gris:#6f675d; --filet:#d8cfbf; --rouge:#8f1d14;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --axe:34%;            /* où commence l'expression, dans la largeur du texte */
+  --num:3.4em; --marge:13.5em;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--papier);color:var(--encre);font-family:var(--serif);font-size:18px;line-height:1.5}
-main,header,footer{max-width:760px;margin:0 auto;padding:0 22px}
+main,header,footer{max-width:1180px;margin:0 auto;padding:0 26px}
 a{color:inherit}
 mark{background:none;color:var(--rouge);font-style:italic}
 
@@ -30,67 +32,67 @@ header{padding-top:9vh;padding-bottom:40px}
 .vedette span{color:var(--rouge)}
 .gram{margin:14px 0 26px;color:var(--gris);font-size:17px}
 .gram i{font-style:italic}
-.sens{margin:0;padding:0;list-style:none;counter-reset:sens}
+.sens{margin:0;padding:0;list-style:none;counter-reset:sens;max-width:720px}
 .sens li{counter-increment:sens;position:relative;padding-left:1.7em;font-size:clamp(20px,3.4vw,25px);line-height:1.35;margin-bottom:10px}
 .sens li::before{content:counter(sens) ".";position:absolute;left:0;font-weight:700;font-size:.8em;top:.2em}
 .sens small{font-size:.72em;font-style:italic;color:var(--gris)}
 .attest{margin:26px 0 0 1.7em;padding-left:16px;border-left:2px solid var(--filet);color:var(--gris);font-size:16px}
 .attest q{font-style:italic;color:var(--encre);quotes:"« " " »"}
 
-.constat{border-top:3px double var(--encre);border-bottom:1px solid var(--encre);padding:26px 0;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.constat{border-top:3px double var(--encre);border-bottom:1px solid var(--encre);padding:26px 0;display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:720px}
 .constat div{font-family:var(--sans)}
 .constat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(44px,9vw,68px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .constat span{display:block;margin-top:8px;font-size:13px;line-height:1.35;color:var(--gris);max-width:26ch}
 .constat div+div{border-left:1px solid var(--filet);padding-left:20px}
 .constat div+div b{color:var(--rouge)}
 
-h2{font-size:14px;font-family:var(--sans);font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin:64px 0 6px}
-.chapo{margin:0 0 20px;color:var(--gris);font-size:16px}
+/* La concordance : chaque ligne est coupée autour de l'expression,
+   qui tombe toujours sur le même axe vertical. */
+.releve{margin-top:56px}
+.releve h2{position:sticky;top:0;z-index:1;margin:0;padding:10px 0 8px;background:var(--papier);border-top:1px solid var(--encre);
+  font-family:var(--serif);font-size:26px;font-weight:400;font-style:italic;letter-spacing:-.01em;line-height:1.1}
+.releve ol{list-style:none;margin:0 0 34px;padding:0}
+.releve li{border-top:1px solid var(--filet)}
+.releve a{display:grid;grid-template-columns:var(--num) minmax(0,var(--axe)) minmax(0,1fr) var(--marge);align-items:baseline;
+  padding:7px 0;text-decoration:none;font-size:17px;line-height:1.4}
+.releve a:hover,.releve a:focus-visible{background:rgba(143,29,20,.06);outline:none}
+.releve a:visited .g,.releve a:visited .d{color:#5a5249}
+.releve .n,.releve .m{font-family:var(--sans);font-size:12px;color:var(--gris);font-variant-numeric:tabular-nums;white-space:nowrap}
+.releve .g{display:flex;justify-content:flex-end;overflow:hidden;white-space:pre;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 2.2em);mask-image:linear-gradient(to right,transparent,#000 2.2em)}
+.releve .d{overflow:hidden;white-space:pre;
+  -webkit-mask-image:linear-gradient(to left,transparent,#000 2.2em);mask-image:linear-gradient(to left,transparent,#000 2.2em)}
+.releve .m{overflow:hidden;text-overflow:ellipsis;text-align:right;padding-left:14px}
+.releve .avant .n{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--encre)}
+.releve .avant{--marge:21em}
 
-details{border-top:1px solid var(--encre)}
-details:last-of-type{border-bottom:1px solid var(--encre)}
-summary{display:flex;align-items:baseline;justify-content:space-between;cursor:pointer;padding:12px 0;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary .an{font-size:30px;font-style:italic;letter-spacing:-.01em}
-summary .an::after{content:" +";font-style:normal;color:var(--gris);font-size:20px}
-details[open] summary .an::after{content:" −"}
-summary .nb{font-family:var(--sans);font-size:13px;color:var(--gris);font-variant-numeric:tabular-nums}
-h3{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);margin:22px 0 4px}
-details ol{list-style:none;margin:0 0 18px;padding:0}
-details ol li{display:grid;grid-template-columns:5.6em 1fr;column-gap:14px;padding:9px 0;border-top:1px solid var(--filet)}
-details ol time{font-family:var(--sans);font-size:13px;color:var(--gris);padding-top:4px;font-variant-numeric:tabular-nums}
-details ol a{grid-column:2;text-decoration:none;font-size:18px;line-height:1.35}
-details ol a:hover,details ol a:focus-visible{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-details ol a:visited{color:#4a433c}
-.source{grid-column:2;font-family:var(--sans);font-size:12.5px;color:var(--gris);margin-top:2px}
-
-.autrefois{list-style:none;margin:0;padding:0}
-.autrefois li{display:grid;grid-template-columns:5.6em 1fr;column-gap:14px;padding:16px 0;border-top:1px solid var(--filet)}
-.autrefois .an{font-size:24px;font-style:italic;line-height:1.2}
-.autrefois blockquote{margin:0;font-size:19px;line-height:1.4}
-.autrefois a.source{text-underline-offset:2px}
-
-figure{margin:0}
+figure{margin:70px 0 0;max-width:560px}
 svg{display:block;width:100%;height:auto;overflow:visible}
 svg .aire{fill:var(--rouge);opacity:.12}
 svg .trait{fill:none;stroke:var(--rouge);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 svg .sol,svg .reperes line{stroke:var(--encre);stroke-width:1;vector-effect:non-scaling-stroke}
 svg text{font-family:var(--sans);font-size:12px;fill:var(--gris)}
-figcaption{font-family:var(--sans);font-size:12.5px;color:var(--gris);margin-top:10px}
+figcaption{font-family:var(--sans);font-size:12.5px;line-height:1.5;color:var(--gris);margin-top:10px}
 
-footer{padding-top:64px;padding-bottom:70px;font-family:var(--sans);font-size:13px;line-height:1.55;color:var(--gris)}
+footer{padding-top:44px;padding-bottom:70px;font-family:var(--sans);font-size:13px;line-height:1.55;color:var(--gris)}
 footer p{margin:0 0 10px;max-width:62ch}
 
-@media (max-width:560px){
+@media (max-width:760px){
   body{font-size:17px}
-  details ol li,.autrefois li{grid-template-columns:1fr}
-  details ol a,.source{grid-column:1}
-  details ol time{padding-top:0}
+  main,header,footer{padding:0 18px}
+  :root{--axe:36%}
   .attest{margin-left:0}
+  .releve a{grid-template-columns:minmax(0,var(--axe)) minmax(0,1fr);font-size:15px;padding:8px 0 7px}
+  .releve .g{grid-column:1;grid-row:1}
+  .releve .d{grid-column:2;grid-row:1}
+  .releve .n{grid-column:1;grid-row:2;text-align:right;padding-right:.5em;font-size:11px}
+  .releve .m{grid-column:2;grid-row:2;text-align:left;padding-left:0;font-size:11px;white-space:normal}
+  .releve .avant .n{font-size:12px}
 }
 @media (prefers-color-scheme:dark){
   :root{--papier:#171411;--encre:#ece5d8;--gris:#9b9184;--filet:#3a332c;--rouge:#e0695c}
-  details ol a:visited{color:#b9b0a2}
+  .releve a:hover,.releve a:focus-visible{background:rgba(224,105,92,.09)}
+  .releve a:visited .g,.releve a:visited .d{color:#b3aa9c}
 }
 </style>
 </head>
@@ -113,32 +115,19 @@ footer p{margin:0 0 10px;max-width:62ch}
     <div><b id="jours">{{JOURS_SANS}}</b><span id="jours-legende">jour sans violence inouïe dans la presse. Dernier titre le <time id="dernier" datetime="{{DERNIER_ISO}}">{{DERNIER_JOUR}}</time></span></div>
   </section>
 
-  <section>
-    <h2>Jamais entendu, encore une fois</h2>
-    <p class="chapo">Les titres, du plus récent au plus ancien. Chaque lien mène à l’article.</p>
+  <section class="releve" aria-label="Les titres, du plus récent au plus ancien">
     {{LISTE}}
   </section>
 
-  <section>
-    <h2>Inouïe, déjà</h2>
-    <p class="chapo">L’expression servait bien avant les chaînes d’information.</p>
-    <ul class="autrefois">{{AUTREFOIS}}</ul>
-  </section>
-
-  <section>
-    <h2>De plus en plus inouïe</h2>
-    <p class="chapo">Part de « violence inouïe » dans les livres en français, de {{NGRAM_DEBUT}} à {{NGRAM_FIN}}.</p>
-    <figure>
-      {{COURBE}}
-      <figcaption>Source : Google Books Ngram Viewer, corpus français, moyenne lissée. Relevé le 5 décembre 2026.</figcaption>
-    </figure>
-  </section>
+  <figure>
+    {{COURBE}}
+    <figcaption>« Violence inouïe » dans les livres en français, de {{NGRAM_DEBUT}} à {{NGRAM_FIN}}. Google Books Ngram Viewer, moyenne lissée, relevé le 5 décembre 2026.</figcaption>
+  </figure>
 </main>
 
 <footer>
-  <p>Les titres sont relevés automatiquement plusieurs fois par jour dans Google Actualités et Bing Actualités. Un titre est retenu quand il contient « violence inouïe », au singulier ou au pluriel. Les années anciennes sont incomplètes : le relevé ne remonte que ce que le moteur a gardé en mémoire.</p>
-  <p>Les faits rapportés sont souvent graves. Ce site ne s’en moque pas, il s’intéresse au mot qu’on choisit pour les dire.</p>
-  <p>Citations anciennes et définition : Wikisource. Mise à jour du {{MAJ}}.</p>
+  <p>Titres relevés automatiquement, plusieurs fois par jour, dans Google Actualités et Bing Actualités. Est retenu tout titre contenant « violence inouïe », au singulier ou au pluriel. Chaque ligne mène à l’article. Les années anciennes sont incomplètes : le relevé ne remonte que ce que le moteur a gardé en mémoire.</p>
+  <p>Citations antérieures et définition : Wikisource. Mise à jour du {{MAJ}}.</p>
 </footer>
 
 <script>
