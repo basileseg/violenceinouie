@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "17 */3 * * *" # toutes les trois heures
   workflow_dispatch:
+    inputs:
+      depuis:
+        description: "Rattrapage mois par mois depuis cette année (laisser vide pour un relevé normal)"
+        required: false
   push:
     branches: [main]
     paths: ["site/**", "scripts/**", "data/citations.json", "data/ngram.json"]
@@ -29,7 +33,13 @@ jobs:
         with:
           python-version: "3.12"
       - name: Collecter les nouveaux titres
-        run: python3 scripts/collect.py
+        env:
+          DEPUIS: ${{ inputs.depuis }}
+        run: |
+          if [ -n "$DEPUIS" ]; then
+            python3 -u scripts/collect.py --depuis "$((DEPUIS))"
+          fi
+          python3 scripts/collect.py
       - name: Enregistrer les nouveaux titres
         run: |
           if ! git diff --quiet data/titres.json; then
