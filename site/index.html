@@ -36,8 +36,7 @@ header{padding-top:9vh;padding-bottom:40px}
 .sens li{counter-increment:sens;position:relative;padding-left:1.7em;font-size:clamp(20px,3.4vw,25px);line-height:1.35;margin-bottom:10px}
 .sens li::before{content:counter(sens) ".";position:absolute;left:0;font-weight:700;font-size:.8em;top:.2em}
 .sens small{font-size:.72em;font-style:italic;color:var(--gris)}
-.attest{margin:26px 0 0 1.7em;padding-left:16px;border-left:2px solid var(--filet);color:var(--gris);font-size:16px}
-.attest q{font-style:italic;color:var(--encre);quotes:"« " " »"}
+.paradoxe{margin:30px 0 0 1.7em;padding-left:16px;border-left:2px solid var(--rouge);font-size:clamp(18px,2.6vw,21px);line-height:1.45;max-width:640px;font-style:italic}
 
 .constat{border-top:3px double var(--encre);border-bottom:1px solid var(--encre);padding:26px 0;display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:720px}
 .constat div{font-family:var(--sans)}
@@ -79,9 +78,9 @@ footer p{margin:0 0 10px;max-width:62ch}
 
 @media (max-width:760px){
   body{font-size:17px}
-  main,header,footer{padding:0 18px}
+  main,header,footer{padding-left:18px;padding-right:18px}
   :root{--axe:36%}
-  .attest{margin-left:0}
+  .paradoxe{margin-left:0}
   .releve a{grid-template-columns:minmax(0,var(--axe)) minmax(0,1fr);font-size:15px;padding:8px 0 7px}
   .releve .g{grid-column:1;grid-row:1}
   .releve .d{grid-column:2;grid-row:1}
@@ -105,8 +104,7 @@ footer p{margin:0 0 10px;max-width:62ch}
     <li>Dont on n’a jamais entendu parler ; qui est sans exemple, sans précédent.</li>
     <li><small>Par extension.</small> Extraordinaire, incroyable.</li>
   </ol>
-  <p class="attest"><q>Dont on [n’]a pas encore entendu parler.</q><br>
-  <a href="https://fr.wikisource.org/wiki/L%E2%80%99Encyclop%C3%A9die/1re_%C3%A9dition/INOUI" rel="noopener" target="_blank">Encyclopédie de Diderot et d’Alembert</a>, tome 8, article « Inoui ».</p>
+  <p class="paradoxe">Ce dont on n’a jamais entendu parler, la presse et les responsables politiques en parlent pourtant {{RYTHME}}, et on en parlait déjà en {{PLUS_ANCIEN}}.</p>
 </header>
 
 <main>

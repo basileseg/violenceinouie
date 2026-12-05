@@ -117,7 +117,20 @@ def main():
         f'<ol class="avant">{lignes}</ol></div>'
     )
 
+    # rythme de l'année écoulée, dit en toutes lettres
+    an = sum(1 for t in titres if maintenant - t["quand"] <= dt.timedelta(days=365))
+    par_semaine = an / (365 / 7)
+    chiffres = ["zéro", "une", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix"]
+    if par_semaine >= 2:
+        rythme = f"plus de {chiffres[min(int(par_semaine), 10)]} fois par semaine"
+    elif par_semaine >= 1:
+        rythme = "chaque semaine"
+    else:
+        rythme = f"{an} fois depuis un an"
+
     remplacements = {
+        "{{RYTHME}}": rythme,
+        "{{PLUS_ANCIEN}}": str(anciennes[-1]["annee"]),
         "{{TOTAL}}": nombre(len(titres)),
         "{{PREMIERE_ANNEE}}": str(min(annees)),
         "{{DERNIER_ISO}}": dernier.isoformat(),
